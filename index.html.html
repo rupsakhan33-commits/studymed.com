@@ -1,0 +1,373 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary);color:var(--color-text-primary)}
+.hero{background:linear-gradient(135deg,#0F6E56 0%,#1D9E75 60%,#5DCAA5 100%);padding:2.5rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.hero::after{content:'';position:absolute;bottom:-30px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);border:0.5px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 14px;font-size:12px;color:#fff;margin-bottom:1rem}
+.hero h1{font-size:26px;font-weight:500;color:#fff;line-height:1.3;margin-bottom:0.5rem;position:relative}
+.hero p{font-size:14px;color:rgba(255,255,255,0.85);margin-bottom:1.5rem;position:relative}
+.toggle-tabs{display:flex;gap:0;background:rgba(255,255,255,0.15);border-radius:10px;padding:3px;margin:0 auto 1.2rem;width:fit-content;position:relative}
+.tab-btn{padding:8px 24px;border:none;border-radius:8px;font-size:14px;cursor:pointer;transition:all 0.2s;background:transparent;color:rgba(255,255,255,0.8);font-family:var(--font-sans)}
+.tab-btn.active{background:#fff;color:#0F6E56;font-weight:500}
+.search-box{background:#fff;border-radius:var(--border-radius-lg);padding:1rem;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.search-row{display:flex;gap:8px}
+.search-input{flex:1;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px;font-size:14px;font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary)}
+.search-input:focus{outline:none;border-color:#1D9E75}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+select{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:7px 10px;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary);cursor:pointer;flex:1;min-width:120px}
+select:focus{outline:none;border-color:#1D9E75}
+.search-btn{background:#0F6E56;color:#fff;border:none;border-radius:var(--border-radius-md);padding:8px 20px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.search-btn:hover{background:#085041}
+.stats-strip{display:flex;justify-content:center;gap:2rem;padding:1.2rem 1.5rem;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.stat-item{text-align:center}
+.stat-num{font-size:20px;font-weight:500;color:#0F6E56}
+.stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.section{padding:1.5rem}
+.section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.section-hdr h2{font-size:17px;font-weight:500}
+.see-all{font-size:13px;color:#1D9E75;cursor:pointer;display:flex;align-items:center;gap:3px}
+.country-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.country-chip{padding:5px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all 0.15s;display:flex;align-items:center;gap:5px}
+.country-chip.active{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.college-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:border-color 0.15s}
+.college-card:hover{border-color:var(--color-border-secondary)}
+.card-header{background:linear-gradient(135deg,#E1F5EE,#9FE1CB);padding:12px;display:flex;align-items:center;gap:10px}
+.college-logo{width:42px;height:42px;border-radius:var(--border-radius-md);background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#0F6E56;border:0.5px solid rgba(15,110,86,0.2);flex-shrink:0}
+.card-title-block .college-name{font-size:14px;font-weight:500;color:#085041;line-height:1.3}
+.card-title-block .college-loc{font-size:11px;color:#0F6E56;margin-top:2px;display:flex;align-items:center;gap:3px}
+.card-body{padding:12px}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+.badge-govt{background:#E1F5EE;color:#085041}
+.badge-mci{background:#E6F1FB;color:#0C447C}
+.badge-nri{background:#FAEEDA;color:#633806}
+.card-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.c-stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 8px}
+.c-stat-lbl{font-size:10px;color:var(--color-text-secondary)}
+.c-stat-val{font-size:13px;font-weight:500;margin-top:2px}
+.card-footer{padding:8px 12px 12px;display:flex;gap:6px}
+.btn-outline{flex:1;padding:7px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);cursor:pointer;font-family:var(--font-sans);text-align:center}
+.btn-primary{flex:1;padding:7px;font-size:12px;border:none;border-radius:var(--border-radius-md);background:#0F6E56;color:#fff;cursor:pointer;font-family:var(--font-sans)}
+.exam-strip{background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:1.2rem 1.5rem}
+.exam-cards{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.exam-card{min-width:160px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;flex-shrink:0}
+.exam-name{font-size:14px;font-weight:500}
+.exam-date{font-size:11px;color:var(--color-text-secondary);margin-top:3px;display:flex;align-items:center;gap:3px}
+.exam-tag{display:inline-block;margin-top:6px;font-size:10px;padding:2px 8px;border-radius:10px}
+.tag-ug{background:#E1F5EE;color:#085041}
+.tag-pg{background:#E6F1FB;color:#0C447C}
+.tag-abroad{background:#FAEEDA;color:#633806}
+.compare-banner{margin:0 1.5rem 1.5rem;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-lg);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
+.compare-banner p{font-size:13px;color:#085041}
+.compare-banner strong{font-size:15px;display:block;margin-bottom:2px;color:#04342C}
+.cmp-btn{background:#0F6E56;color:#fff;border:none;border-radius:var(--border-radius-md);padding:7px 16px;font-size:13px;cursor:pointer;font-family:var(--font-sans)}
+.results-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.results-bar span{font-size:13px;color:var(--color-text-secondary)}
+.sort-select{font-size:12px;padding:4px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.country-section{margin-top:0.5rem}
+.country-sec-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;padding-left:2px}
+.state-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.state-chip{padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all 0.15s}
+.state-chip.active{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.abroad-panel{display:none}
+.india-panel{display:block}
+</style>
+
+<h2 class="sr-only">MedPath India — Medical college discovery platform homepage with search, filters, college cards, and exam calendar</h2>
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-stethoscope" aria-hidden="true"></i> India's #1 Medical Admissions Platform</div>
+  <h1>Find Your Medical College.<br>India or Abroad.</h1>
+  <p>Search 2,400+ MBBS colleges across India & 40+ countries</p>
+
+  <div class="toggle-tabs">
+    <button class="tab-btn active" id="btn-india" onclick="switchTab('india')"><i class="ti ti-flag" aria-hidden="true"></i> Study in India</button>
+    <button class="tab-btn" id="btn-abroad" onclick="switchTab('abroad')"><i class="ti ti-world" aria-hidden="true"></i> Study Abroad</button>
+  </div>
+
+  <div class="search-box">
+    <div class="search-row">
+      <input class="search-input" type="text" id="main-search" placeholder="Search college name, city, or university..." oninput="filterCards()">
+    </div>
+    <div class="filter-row" id="india-filters">
+      <select id="state-filter" onchange="filterCards()">
+        <option value="">All States</option>
+        <option>Maharashtra</option>
+        <option>Karnataka</option>
+        <option>Tamil Nadu</option>
+        <option>Uttar Pradesh</option>
+        <option>Delhi</option>
+        <option>West Bengal</option>
+        <option>Telangana</option>
+        <option>Gujarat</option>
+        <option>Rajasthan</option>
+        <option>Kerala</option>
+      </select>
+      <select id="type-filter" onchange="filterCards()">
+        <option value="">All Types</option>
+        <option>Government</option>
+        <option>Private</option>
+        <option>Deemed</option>
+      </select>
+      <select id="course-filter" onchange="filterCards()">
+        <option value="">All Courses</option>
+        <option>MBBS</option>
+        <option>BDS</option>
+        <option>BAMS</option>
+        <option>BHMS</option>
+        <option>MD/MS</option>
+      </select>
+      <button class="search-btn" onclick="filterCards()"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+    </div>
+    <div class="filter-row" id="abroad-filters" style="display:none">
+      <select id="country-filter" onchange="filterCards()">
+        <option value="">All Countries</option>
+        <option>Russia</option>
+        <option>Ukraine</option>
+        <option>Philippines</option>
+        <option>China</option>
+        <option>Bangladesh</option>
+        <option>Nepal</option>
+        <option>Kyrgyzstan</option>
+        <option>Kazakhstan</option>
+        <option>Georgia</option>
+        <option>USA</option>
+        <option>UK</option>
+        <option>Germany</option>
+      </select>
+      <select onchange="filterCards()">
+        <option value="">Annual Fees</option>
+        <option>Under ₹3L/yr</option>
+        <option>₹3L–6L/yr</option>
+        <option>Above ₹6L/yr</option>
+      </select>
+      <select onchange="filterCards()">
+        <option value="">Recognition</option>
+        <option>NMC Approved</option>
+        <option>WHO Listed</option>
+        <option>ECFMG Eligible</option>
+      </select>
+      <button class="search-btn" onclick="filterCards()"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-lbl">Medical Colleges</div></div>
+  <div class="stat-item"><div class="stat-num">40+</div><div class="stat-lbl">Countries</div></div>
+  <div class="stat-item"><div class="stat-num">28</div><div class="stat-lbl">Indian States</div></div>
+  <div class="stat-item"><div class="stat-num">1.2L+</div><div class="stat-lbl">MBBS Seats</div></div>
+</div>
+
+<div class="section" id="listing-section">
+  <div class="section-hdr">
+    <h2 id="listing-title">Top Medical Colleges — India</h2>
+    <span class="see-all" onclick="sendPrompt('Show me a detailed breakdown of all Indian government MBBS colleges by state')">See all <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+  </div>
+
+  <div class="india-panel" id="india-panel">
+    <div class="country-sec-title">Filter by state</div>
+    <div class="state-chips">
+      <div class="state-chip active" onclick="selectState(this,'')">All</div>
+      <div class="state-chip" onclick="selectState(this,'Maharashtra')">Maharashtra</div>
+      <div class="state-chip" onclick="selectState(this,'Karnataka')">Karnataka</div>
+      <div class="state-chip" onclick="selectState(this,'Tamil Nadu')">Tamil Nadu</div>
+      <div class="state-chip" onclick="selectState(this,'Delhi')">Delhi</div>
+      <div class="state-chip" onclick="selectState(this,'West Bengal')">West Bengal</div>
+      <div class="state-chip" onclick="selectState(this,'UP')">Uttar Pradesh</div>
+      <div class="state-chip" onclick="selectState(this,'Telangana')">Telangana</div>
+      <div class="state-chip" onclick="selectState(this,'Kerala')">Kerala</div>
+    </div>
+  </div>
+
+  <div class="abroad-panel" id="abroad-panel">
+    <div class="country-sec-title">Popular destinations</div>
+    <div class="country-chips" id="country-chips">
+      <div class="country-chip active" onclick="selectCountry(this,'')">🌐 All</div>
+      <div class="country-chip" onclick="selectCountry(this,'Russia')">🇷🇺 Russia</div>
+      <div class="country-chip" onclick="selectCountry(this,'Philippines')">🇵🇭 Philippines</div>
+      <div class="country-chip" onclick="selectCountry(this,'Ukraine')">🇺🇦 Ukraine</div>
+      <div class="country-chip" onclick="selectCountry(this,'Bangladesh')">🇧🇩 Bangladesh</div>
+      <div class="country-chip" onclick="selectCountry(this,'Nepal')">🇳🇵 Nepal</div>
+      <div class="country-chip" onclick="selectCountry(this,'Kyrgyzstan')">🇰🇬 Kyrgyzstan</div>
+      <div class="country-chip" onclick="selectCountry(this,'China')">🇨🇳 China</div>
+      <div class="country-chip" onclick="selectCountry(this,'Georgia')">🇬🇪 Georgia</div>
+    </div>
+  </div>
+
+  <div class="results-bar">
+    <span id="results-count">Showing 6 colleges</span>
+    <select class="sort-select" onchange="sortCards(this.value)">
+      <option value="rank">Sort: Ranking</option>
+      <option value="fees-low">Fees: Low to High</option>
+      <option value="fees-high">Fees: High to Low</option>
+      <option value="cutoff">NEET Cutoff</option>
+    </select>
+  </div>
+
+  <div class="cards-grid" id="cards-grid"></div>
+</div>
+
+<div class="compare-banner">
+  <div>
+    <strong>Compare Colleges Side by Side</strong>
+    <p>Select up to 3 colleges to compare fees, seats, cutoffs & more</p>
+  </div>
+  <button class="cmp-btn" onclick="sendPrompt('Help me compare AIIMS Delhi vs Maulana Azad Medical College vs Grant Medical College for MBBS admission 2025')">Compare now ↗</button>
+</div>
+
+<div class="exam-strip">
+  <div class="section-hdr" style="margin-bottom:0.8rem">
+    <h2>Upcoming Exams & Deadlines</h2>
+    <span class="see-all" onclick="sendPrompt('Give me the complete NEET 2025 exam calendar with registration dates, admit card dates, and result dates')">Full calendar <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+  </div>
+  <div class="exam-cards">
+    <div class="exam-card"><div class="exam-name">NEET-UG 2025</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> May 4, 2025</div><div class="exam-tag tag-ug">UG · India</div></div>
+    <div class="exam-card"><div class="exam-name">NEET-PG 2025</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Aug 11, 2025</div><div class="exam-tag tag-pg">PG · India</div></div>
+    <div class="exam-card"><div class="exam-name">FMGE 2025</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> June 15, 2025</div><div class="exam-tag tag-abroad">Screening</div></div>
+    <div class="exam-card"><div class="exam-name">NEET-SS 2025</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Sep 2025</div><div class="exam-tag tag-pg">Super Spec</div></div>
+    <div class="exam-card"><div class="exam-name">USMLE Step 1</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Year-round</div><div class="exam-tag tag-abroad">USA</div></div>
+    <div class="exam-card"><div class="exam-name">PLAB 1</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Multiple dates</div><div class="exam-tag tag-abroad">UK</div></div>
+    <div class="exam-card"><div class="exam-name">AMC MCQ</div><div class="exam-date"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Quarterly</div><div class="exam-tag tag-abroad">Australia</div></div>
+  </div>
+</div>
+
+<script>
+const indiaColleges = [
+  {name:"AIIMS New Delhi",loc:"New Delhi · Delhi",abbr:"AI",type:"Government",state:"Delhi",fees:"₹1,628/yr",seats:"107",cutoff:"99.99%ile",rating:"4.9",tags:["govt","mci"]},
+  {name:"Maulana Azad Medical College",loc:"New Delhi · Delhi",abbr:"MA",type:"Government",state:"Delhi",fees:"₹23,000/yr",seats:"250",cutoff:"99.8%ile",rating:"4.7",tags:["govt","mci"]},
+  {name:"Grant Medical College",loc:"Mumbai · Maharashtra",abbr:"GM",type:"Government",state:"Maharashtra",fees:"₹45,000/yr",seats:"200",cutoff:"98.5%ile",rating:"4.5",tags:["govt","mci"]},
+  {name:"Kasturba Medical College",loc:"Mangalore · Karnataka",abbr:"KM",type:"Deemed",state:"Karnataka",fees:"₹15L/yr",seats:"250",cutoff:"95%ile",rating:"4.4",tags:["mci","nri"]},
+  {name:"Madras Medical College",loc:"Chennai · Tamil Nadu",abbr:"MM",type:"Government",state:"Tamil Nadu",fees:"₹12,500/yr",seats:"250",cutoff:"98.2%ile",rating:"4.6",tags:["govt","mci"]},
+  {name:"Seth GS Medical College",loc:"Mumbai · Maharashtra",abbr:"SG",type:"Government",state:"Maharashtra",fees:"₹35,000/yr",seats:"200",cutoff:"97.9%ile",rating:"4.5",tags:["govt","mci"]},
+  {name:"Bangalore Medical College",loc:"Bengaluru · Karnataka",abbr:"BM",type:"Government",state:"Karnataka",fees:"₹28,000/yr",seats:"250",cutoff:"97.5%ile",rating:"4.4",tags:["govt","mci"]},
+  {name:"Medical College Kolkata",loc:"Kolkata · West Bengal",abbr:"MC",type:"Government",state:"West Bengal",fees:"₹18,000/yr",seats:"250",cutoff:"97.1%ile",rating:"4.4",tags:["govt","mci"]},
+  {name:"KGMU Lucknow",loc:"Lucknow · Uttar Pradesh",abbr:"KG",type:"Government",state:"UP",fees:"₹32,000/yr",seats:"250",cutoff:"97.0%ile",rating:"4.3",tags:["govt","mci"]},
+  {name:"Amrita School of Medicine",loc:"Coimbatore · Tamil Nadu",abbr:"AM",type:"Private",state:"Tamil Nadu",fees:"₹12L/yr",seats:"150",cutoff:"92%ile",rating:"4.3",tags:["mci","nri"]},
+  {name:"Sri Ramachandra Medical",loc:"Chennai · Tamil Nadu",abbr:"SR",type:"Deemed",state:"Tamil Nadu",fees:"₹14L/yr",seats:"150",cutoff:"90%ile",rating:"4.2",tags:["mci"]},
+  {name:"Government Medical College",loc:"Thiruvananthapuram · Kerala",abbr:"GV",type:"Government",state:"Kerala",fees:"₹22,000/yr",seats:"250",cutoff:"97.8%ile",rating:"4.5",tags:["govt","mci"]},
+];
+
+const abroadColleges = [
+  {name:"Sechenov University",loc:"Moscow · Russia",abbr:"SU",type:"Government",country:"Russia",fees:"₹3.5L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.3",tags:["nmc","who"]},
+  {name:"Kazan Federal University",loc:"Kazan · Russia",abbr:"KF",type:"Government",country:"Russia",fees:"₹3.2L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.2",tags:["nmc","who"]},
+  {name:"University of Santo Tomas",loc:"Manila · Philippines",abbr:"US",type:"Private",country:"Philippines",fees:"₹4.5L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.4",tags:["nmc","who"]},
+  {name:"Davao Medical School",loc:"Davao · Philippines",abbr:"DM",type:"Private",country:"Philippines",fees:"₹3.8L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.1",tags:["nmc","who"]},
+  {name:"Tbilisi State Medical Univ",loc:"Tbilisi · Georgia",abbr:"TM",type:"Government",country:"Georgia",fees:"₹4.2L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.2",tags:["nmc","who"]},
+  {name:"BRAC University MBBS",loc:"Dhaka · Bangladesh",abbr:"BR",type:"Private",country:"Bangladesh",fees:"₹5L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.0",tags:["nmc"]},
+  {name:"Osh State University",loc:"Osh · Kyrgyzstan",abbr:"OS",type:"Government",country:"Kyrgyzstan",fees:"₹2.8L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.0",tags:["nmc","who"]},
+  {name:"Kathmandu University",loc:"Dhulikhel · Nepal",abbr:"KU",type:"Private",country:"Nepal",fees:"₹6L/yr",seats:"Unlimited",cutoff:"NEET 50%ile",rating:"4.3",tags:["nmc","who"]},
+];
+
+let currentTab = 'india';
+let activeState = '';
+let activeCountry = '';
+
+function renderCards(colleges){
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  if(!colleges.length){grid.innerHTML='<p style="color:var(--color-text-secondary);font-size:13px;grid-column:1/-1;padding:1rem 0">No colleges match your filters. Try adjusting your search.</p>';return;}
+  document.getElementById('results-count').textContent = 'Showing '+colleges.length+' college'+(colleges.length!==1?'s':'');
+  colleges.forEach(c=>{
+    const tagHTML = (c.tags||[]).map(t=>{
+      if(t==='govt') return '<span class="badge badge-govt">Government</span>';
+      if(t==='mci'||t==='nmc') return '<span class="badge badge-mci">NMC Approved</span>';
+      if(t==='nri') return '<span class="badge badge-nri">NRI Quota</span>';
+      if(t==='who') return '<span class="badge badge-govt">WHO Listed</span>';
+      return '';
+    }).join('');
+    const loc = c.loc || '';
+    const card = document.createElement('div');
+    card.className = 'college-card';
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="college-logo">${c.abbr}</div>
+        <div class="card-title-block">
+          <div class="college-name">${c.name}</div>
+          <div class="college-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i>${loc}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="badges">${tagHTML}</div>
+        <div class="card-stats">
+          <div class="c-stat"><div class="c-stat-lbl">Annual Fees</div><div class="c-stat-val">${c.fees}</div></div>
+          <div class="c-stat"><div class="c-stat-lbl">MBBS Seats</div><div class="c-stat-val">${c.seats}</div></div>
+          <div class="c-stat"><div class="c-stat-lbl">${currentTab==='india'?'NEET Cutoff':'Eligibility'}</div><div class="c-stat-val" style="font-size:12px">${c.cutoff}</div></div>
+          <div class="c-stat"><div class="c-stat-lbl">Rating</div><div class="c-stat-val">⭐ ${c.rating}</div></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-outline" onclick="sendPrompt('Tell me everything about ${c.name} — fees, cutoff history, admission process, hostel, and reviews')">View details ↗</button>
+        <button class="btn-primary">Compare</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function filterCards(){
+  const q = document.getElementById('main-search').value.toLowerCase();
+  let pool = currentTab === 'india' ? indiaColleges : abroadColleges;
+  if(currentTab==='india' && activeState) pool = pool.filter(c=>c.state===activeState);
+  if(currentTab==='abroad' && activeCountry) pool = pool.filter(c=>c.country===activeCountry);
+  if(q) pool = pool.filter(c=>c.name.toLowerCase().includes(q)||c.loc.toLowerCase().includes(q));
+  renderCards(pool);
+}
+
+function selectState(el,state){
+  document.querySelectorAll('.state-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  activeState = state;
+  document.getElementById('state-filter').value = state;
+  filterCards();
+}
+
+function selectCountry(el,country){
+  document.querySelectorAll('.country-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  activeCountry = country;
+  filterCards();
+}
+
+function sortCards(val){
+  let pool = currentTab==='india' ? [...indiaColleges] : [...abroadColleges];
+  if(val==='fees-low') pool.sort((a,b)=>{const fa=parseFloat(a.fees.replace(/[^\d.]/g,'')),fb=parseFloat(b.fees.replace(/[^\d.]/g,''));return fa-fb;});
+  else if(val==='fees-high') pool.sort((a,b)=>{const fa=parseFloat(a.fees.replace(/[^\d.]/g,'')),fb=parseFloat(b.fees.replace(/[^\d.]/g,''));return fb-fa;});
+  else if(val==='cutoff') pool.sort((a,b)=>parseFloat(b.cutoff)-parseFloat(a.cutoff));
+  renderCards(pool);
+}
+
+function switchTab(tab){
+  currentTab = tab;
+  activeState = '';
+  activeCountry = '';
+  document.querySelectorAll('.state-chip,.country-chip').forEach(c=>c.classList.remove('active'));
+  const firstStateChip = document.querySelector('.state-chip');
+  const firstCountryChip = document.querySelector('.country-chip');
+  if(tab==='india'){
+    document.getElementById('btn-india').classList.add('active');
+    document.getElementById('btn-abroad').classList.remove('active');
+    document.getElementById('india-filters').style.display='flex';
+    document.getElementById('abroad-filters').style.display='none';
+    document.getElementById('india-panel').style.display='block';
+    document.getElementById('abroad-panel').style.display='none';
+    document.getElementById('listing-title').textContent='Top Medical Colleges — India';
+    if(firstStateChip) firstStateChip.classList.add('active');
+  } else {
+    document.getElementById('btn-abroad').classList.add('active');
+    document.getElementById('btn-india').classList.remove('active');
+    document.getElementById('abroad-filters').style.display='flex';
+    document.getElementById('india-filters').style.display='none';
+    document.getElementById('abroad-panel').style.display='block';
+    document.getElementById('india-panel').style.display='none';
+    document.getElementById('listing-title').textContent='Top Medical Colleges — Abroad';
+    if(firstCountryChip) firstCountryChip.classList.add('active');
+  }
+  document.getElementById('main-search').value='';
+  filterCards();
+}
+
+renderCards(indiaColleges);
+</script>
